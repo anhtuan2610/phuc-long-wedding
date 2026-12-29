@@ -1,3 +1,5 @@
+/* chữ tạm khi phông tiêu đề chưa tải xong: ép hẹp cho gần bằng Bahianita để không tràn màn hình */
+@font-face{font-family:'Chu tam';src:local('Arial'),local('Helvetica'),local('Roboto'),local('Liberation Sans'),local('DejaVu Sans');size-adjust:52%}
 :root{
   --hong:#F2B3B9; --reu:#46582F; --vang:#F4B92E; --lam:#0F4C6E; --dem:#090A0C; --trang:#FFF6F1;
   --noc:7vw;                      /* độ dốc nóc rạp, dùng cho mép các phần */
@@ -10,7 +12,7 @@ html{background:var(--hong);-webkit-text-size-adjust:100%}
 body{font:400 clamp(18px,1.35vw,22px)/1.45 'Alegreya Sans',sans-serif;color:var(--lam);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-.to{font-family:'Bahianita','Alegreya Sans',sans-serif;font-weight:400;line-height:.92;letter-spacing:-.005em}
+.to{font-family:'Bahianita','Chu tam','Alegreya Sans',sans-serif;font-weight:400;line-height:.92;letter-spacing:-.005em}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .nhay{position:absolute;left:-999px;z-index:99;background:var(--trang);padding:12px 18px}
 .nhay:focus{left:12px;top:12px}
@@ -134,15 +136,17 @@ address{font-style:normal}
 
 /* ---------- Điện thoại ---------- */
 @media (max-width:760px){
-  :root{--W:max(200vw,108vh);--ax:.575;--dinh:42vh;--noc:11vw}
+  /* --cao: phần màn hình thật sự nhìn thấy khi thanh địa chỉ của trình duyệt đang hiện */
+  :root{--cao:100vh;--dinh:max(var(--cao)*.45,var(--h1)*1.8 + 138px);--W:max(200vw,(var(--cao) - var(--dinh))*1.95);--ax:.575;--noc:11vw;--h1:min(23vw,var(--cao)*.135)}
+  @supports(height:100svh){:root{--cao:100svh}}
   .logo{width:96px}
   .dau nav a:not(:last-child){display:none}
   .ngo{height:360vh}
-  .ngo h1{font-size:min(25vw,15.4vh);line-height:.9;top:calc(var(--dinh) - min(25vw,15.4vh)*1.8 - 1.6vh)}
+  .ngo h1{font-size:var(--h1);line-height:.9;top:calc(var(--dinh) - var(--h1)*1.8 - 58px)}
   .ngo h1 span{display:block}
-  .moi{left:0;right:0;top:auto;bottom:0;width:auto;padding:16px var(--le) 20px;background:var(--hong)}
-  .moi p{margin-bottom:.7em;font-size:1em}
-  .moi .nut{display:block;text-align:center}
+  .moi{inset:0;width:auto;pointer-events:none}
+  .moi p{position:absolute;left:var(--le);right:var(--le);bottom:calc(100% - var(--dinh) + 8px);margin:0;font-size:16px;line-height:1.25;text-align:center;text-wrap:balance}
+  .moi .nut{position:absolute;left:var(--le);right:var(--le);top:calc(var(--cao) - 16px);transform:translateY(-100%);text-align:center;pointer-events:auto}
   .ten{font-size:27vw}
   .reu{padding-top:calc(var(--noc) + 12vh)}
   .a1{grid-column:1/25;aspect-ratio:1.25;margin-top:-6vw}
@@ -187,4 +191,5 @@ address{font-style:normal}
 .tinh .ngo,.tinh .gap,.tinh .sankhau{height:auto}
 .tinh .ngo .ghim{height:100vh}
 .tinh .vaonha{display:none}
+@media (max-width:760px){.tinh .moi .nut{top:calc(var(--cao) - 12px - var(--noc))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
